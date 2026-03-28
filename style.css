@@ -344,15 +344,29 @@ h1, h2, h3, .title-name, .sneh-swajan {
 }
 
 .ornamental-divider {
-    width: 100%;
     display: flex;
+    width: 100%;
     justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    height: 110px;
+    margin: 30px 0;
 }
 
-.ornamental-divider img {
-    max-width: 100%;
-    height: auto;
+.peacock-left, .peacock-right {
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
     mix-blend-mode: multiply;
+}
+
+.peacock-left {
+    object-position: right center;
+}
+
+.peacock-right {
+    object-position: right center;
+    transform: scaleX(-1);
 }
 
 /* Venue Section */
