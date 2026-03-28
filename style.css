@@ -343,6 +343,18 @@ h1, h2, h3, .title-name, .sneh-swajan {
     margin-bottom: 12px;
 }
 
+.ornamental-divider {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.ornamental-divider img {
+    max-width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+}
+
 /* Venue Section */
 .venue-box {
     background: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, rgba(255,255,255,0.9) 100%);
