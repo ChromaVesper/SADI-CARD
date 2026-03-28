@@ -1,0 +1,580 @@
+:root {
+    --bg-color: #fdf6f0;
+    --primary-color: #8B0000;
+    --primary-dark: #5a0000;
+    --gold-gradient: linear-gradient(135deg, #CFB53B, #F9F0B3, #D4AF37, #F3E5AB, #AA771C);
+    --gold-solid: #D4AF37;
+    --text-color: #3b2a1a;
+    --text-light: #5d4a3b;
+    --font-hindi: 'Noto Serif Devanagari', serif;
+    --font-english: 'Playfair Display', serif;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    font-family: var(--font-hindi);
+    background-color: var(--bg-color);
+    background-image: url('floral_bg.png');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+    color: var(--text-color);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    /* iOS Safari Fix for fixed background */
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Base Container */
+.card-container {
+    max-width: 700px;
+    margin: 50px auto;
+    background: rgba(255, 252, 248, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1), 
+                inset 0 0 0 2px rgba(255,255,255,0.7), 
+                0 0 0 4px rgba(212, 175, 55, 0.4);
+    padding: 10px;
+    position: relative;
+    z-index: 10;
+}
+
+.card-container::before {
+    content: '';
+    position: absolute;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 2px dashed rgba(212, 175, 55, 0.6);
+    border-radius: 16px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Side Pillars */
+.side-pillar {
+    position: absolute;
+    top: 30px;
+    bottom: 30px;
+    width: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+    pointer-events: none; /* So it doesn't block text selection */
+    opacity: 0.9;
+}
+.left-pillar { left: 20px; }
+.right-pillar { right: 20px; }
+
+.side-pillar img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 6px rgba(139, 0, 0, 0.2));
+    mix-blend-mode: multiply; /* Helps blend white background of generated image */
+}
+
+.pillar-line {
+    flex: 1;
+    width: 6px;
+    background: linear-gradient(to right, #7a0000, #a52a2a, #7a0000);
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.pillar-base {
+    width: 25px;
+    height: 10px;
+    background: linear-gradient(to right, #7a0000, #a52a2a, #7a0000);
+    margin-top: -1px;
+    position: relative;
+}
+.pillar-base::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: -8px;
+    width: 41px;
+    height: 8px;
+    background: linear-gradient(to right, #7a0000, #a52a2a, #7a0000);
+    border-radius: 1px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Sections */
+.section {
+    padding: 50px 85px; /* Increased from 40px to ensure text stays clear of side pillars */
+    text-align: center;
+    position: relative;
+}
+.section:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.5), transparent);
+}
+
+/* Premium Typography */
+.gold-text-effect {
+    background: var(--gold-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--gold-solid);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+h1, h2, h3, .title-name, .sneh-swajan {
+    color: var(--primary-color);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(139, 0, 0, 0.05);
+}
+
+.couple-names {
+    font-size: 3rem;
+    line-height: 1.4;
+    margin-top: 10px;
+}
+
+.title-name {
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+
+.sang {
+    display: block;
+    font-size: 1.6rem;
+    background: var(--gold-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.sneh-swajan {
+    text-align: left;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Animations */
+.ganesh-icon img {
+    width: 90px;
+    height: auto;
+    margin-bottom: 25px;
+    filter: drop-shadow(0px 8px 12px rgba(212, 175, 55, 0.4));
+    animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0px 8px 12px rgba(212, 175, 55, 0.4)); }
+    50% { transform: scale(1.05); filter: drop-shadow(0px 12px 16px rgba(212, 175, 55, 0.6)); }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+    transition: all 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Cover & Ornaments */
+.ornamental-frame {
+    border: none;
+    padding: 50px;
+    margin-top: 20px;
+    border-radius: 12px;
+    position: relative;
+    background: linear-gradient(to bottom right, rgba(255,255,255,0.9), rgba(253,246,240,0.6));
+    box-shadow: 0 10px 30px rgba(139, 0, 0, 0.05), inset 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+.ornamental-frame::before {
+    content: '';
+    position: absolute;
+    top: 5px; left: 5px; right: 5px; bottom: 5px;
+    border: 1px solid var(--gold-solid);
+    border-radius: 8px;
+    opacity: 0.7;
+}
+
+.ornamental-frame::after {
+    content: '';
+    position: absolute;
+    top: -5px; left: -5px; right: -5px; bottom: -5px;
+    border: 2px solid var(--primary-color);
+    border-radius: 15px;
+    opacity: 0.1;
+}
+
+/* Specific Content */
+.intro-text, .parents-info, .request-text, .small-names {
+    color: var(--text-light);
+    font-size: 1.15rem;
+    line-height: 1.8; /* Increased line-height for readability */
+}
+
+.shloka {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    margin-bottom: 35px;
+    line-height: 1.8;
+    font-weight: 600;
+    padding: 20px;
+    background: linear-gradient(to bottom right, rgba(212, 175, 55, 0.05), transparent);
+    border-radius: 10px;
+    border-left: 3px solid var(--gold-solid);
+    border-right: 3px solid var(--gold-solid);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.sang-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 40px 0;
+}
+.divider-line {
+    height: 2px;
+    flex: 1;
+    background: linear-gradient(to right, transparent, var(--gold-solid), transparent);
+    opacity: 0.5;
+}
+.sang-text {
+    padding: 0 20px;
+    font-size: 1.8rem;
+    color: var(--gold-solid);
+    font-weight: bold;
+}
+
+.parinayotsav {
+    margin: 50px 0;
+    padding: 30px 20px;
+    background: rgba(139, 0, 0, 0.03);
+    border-radius: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+.ke-text {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.parinayotsav-title {
+    font-size: 1.8rem;
+    background: var(--gold-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+/* Footer Grid */
+.names-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px; /* Prevent text columns from crashing on thinner screens */
+    text-align: left;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px dashed rgba(212, 175, 55, 0.5);
+}
+.name-column { flex: 1; }
+.host-title {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* Events */
+.section-title {
+    font-size: 2.2rem;
+    color: var(--primary-dark); /* Ensure explicit crisp solid color */
+    border: 2px solid var(--gold-solid);
+    display: inline-block;
+    padding: 12px 35px;
+    border-radius: 50px;
+    background: var(--bg-color);
+    margin-bottom: 40px;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.15);
+}
+
+.event-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    margin: 30px auto;
+    max-width: 85%;
+    border-top: 4px solid var(--primary-color);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+.event-date {
+    font-size: 1.3rem;
+    color: var(--gold-solid);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+.event-name {
+    font-size: 1.8rem;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+/* Venue Section */
+.venue-box {
+    background: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, rgba(255,255,255,0.9) 100%);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    border: 1px solid rgba(212,175,55,0.3);
+    margin: 20px 0;
+}
+.venue-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+/* Footer Quote */
+.quote {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    font-style: italic;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+.kids-names {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.developer-id {
+    margin-top: 45px;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    font-family: var(--font-english);
+    opacity: 0.8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.developer-id a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.developer-id a:hover {
+    color: var(--gold-solid);
+    transform: scale(1.15);
+}
+
+/* Floating Buttons & Animations */
+.petal {
+    position: fixed;
+    top: -10vh;
+    border-radius: 50% 0 50% 50%;
+    animation: fall linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+@keyframes fall {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.8; }
+    100% { transform: translate(100px, 110vh) rotate(360deg); opacity: 0; }
+}
+
+.music-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    background: var(--gold-gradient);
+    border: 2px solid rgba(255,255,255,0.8);
+    border-radius: 50%;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    z-index: 1000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 25px rgba(212, 175, 55, 0.6);
+}
+.music-btn.playing { animation: rotate 4s linear infinite; }
+.music-btn.paused { animation: pulse 2s infinite; opacity: 0.85; }
+
+.whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 65px;
+    height: 65px;
+    background: #25D366; 
+    border: 2px solid rgba(255,255,255,0.8);
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 25px rgba(37, 211, 102, 0.6);
+}
+
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+    70% { box-shadow: 0 0 0 18px rgba(212, 175, 55, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+/* ==== MOBILE RESPONSIVE OPTIMIZATIONS (PREMIUM) ==== */
+@media (max-width: 768px) {
+    .card-container {
+        margin: 15px 12px;
+        border-radius: 18px;
+        padding: 5px;
+    }
+    
+    .card-container::before {
+        top: 8px; left: 8px; right: 8px; bottom: 8px;
+    }
+    
+    .section {
+        padding: 40px 60px; /* Increased from 15px to avoid side pillars */
+    }
+    
+    .ornamental-frame {
+        padding: 30px 15px;
+        border-radius: 10px;
+    }
+
+    /* Adjust side pillars for mobile so they don't cover text */
+    .side-pillar {
+        width: 35px; /* Thinner so it takes less space */
+        top: 20px;
+        bottom: 20px;
+    }
+    .left-pillar { left: 8px; }
+    .right-pillar { right: 8px; }
+    
+    .pillar-line { width: 4px; }
+    .pillar-base { width: 18px; height: 8px; }
+    .pillar-base::after { bottom: -6px; left: -6px; width: 30px; height: 6px; }
+
+    .shloka {
+        font-size: 1.1rem;
+        padding: 15px;
+        margin-bottom: 25px;
+    }
+    
+    .intro-text, .parents-info, .request-text, .small-names {
+        font-size: 1.05rem;
+    }
+    
+    .couple-names {
+        font-size: 2.3rem;
+    }
+    
+    .title-name {
+        font-size: 1.7rem;
+    }
+    
+    .section-title {
+        font-size: 1.6rem;
+        padding: 10px 20px;
+        margin-bottom: 25px;
+    }
+    
+    .ganesh-icon img {
+        width: 65px;
+    }
+    
+    .names-grid {
+        flex-direction: column;
+        gap: 25px;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .name-column, .name-column:nth-child(2), .host-title, .sneh-swajan {
+        text-align: center !important;
+    }
+    
+    .event-card {
+        max-width: 95%;
+        padding: 20px 15px;
+        margin: 20px auto;
+    }
+    
+    .venue-box {
+        padding: 25px 15px;
+    }
+
+    .quote {
+        font-size: 1.3rem;
+    }
+
+    /* Keep floating buttons prominent but slightly smaller on mobile to avoid covering too much content */
+    .music-btn {
+        bottom: 20px;
+        right: 15px;
+        width: 55px;
+        height: 55px;
+    }
+    .music-btn svg { width: 22px; height: 22px; }
+
+    .whatsapp-btn {
+        bottom: 20px;
+        left: 15px;
+        width: 55px;
+        height: 55px;
+    }
+    .whatsapp-btn svg { width: 24px; height: 24px; }
+}
+
+@media (max-width: 400px) {
+    .couple-names { font-size: 2rem; }
+    .title-name { font-size: 1.5rem; }
+    .sang-text { font-size: 1.5rem; }
+    .parinayotsav-title { font-size: 1.5rem; }
+}
